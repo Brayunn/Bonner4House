@@ -1,0 +1,176 @@
+---
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/issues', label: 'Issues' },
+  { href: '/get-involved', label: 'Get Involved' },
+  { href: '/contact', label: 'Contact' },
+];
+---
+
+<header class="site-header">
+  <div class="header-inner container">
+    <a href="/" class="logo" aria-label="Bonner for House Home">
+      <img src="/logo.png" alt="Bonner for House" class="logo-img" />
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <ul class="nav-list">
+        {navLinks.map(link => (
+          <li>
+            <a
+              href={link.href}
+              class:list={['nav-link', { active: currentPath === link.href }]}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <a href="https://secure.actblue.com/donate/bonnerhouse68" class="btn btn-primary header-cta">Donate</a>
+
+    <button class="mobile-toggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" aria-hidden="true">
+    <nav aria-label="Mobile navigation">
+      <ul>
+        {navLinks.map(link => (
+          <li>
+            <a href={link.href} class="mobile-link">{link.label}</a>
+          </li>
+        ))}
+        <li><a href="https://secure.actblue.com/donate/bonnerhouse68" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:1rem;">Donate</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--royal-blue);
+    border-bottom: 3px solid var(--rich-black);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    gap: 1.5rem;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    color: var(--text-light);
+  }
+
+  .logo-img {
+    height: 50px;
+    width: auto;
+  }
+
+  .nav-list {
+    display: flex;
+    list-style: none;
+    gap: 0.25rem;
+  }
+
+  .nav-link {
+    display: block;
+    padding: 0.5rem 0.9rem;
+    color: var(--text-light);
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-radius: 6px;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    background: var(--marigold);
+    color: var(--text-dark);
+  }
+
+  .header-cta {
+    font-size: 0.85rem;
+    padding: 0.6rem 1.4rem;
+  }
+
+  /* Mobile toggle */
+  .mobile-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+  }
+
+  .mobile-toggle span {
+    width: 26px;
+    height: 3px;
+    background: var(--text-light);
+    border-radius: 3px;
+    transition: 0.3s;
+  }
+
+  .mobile-menu {
+    display: none;
+    background: var(--deep-blue);
+    padding: 1.5rem;
+    border-bottom: 3px solid var(--rich-black);
+  }
+
+  .mobile-menu ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .mobile-link {
+    display: block;
+    padding: 0.75rem 1rem;
+    color: var(--text-light);
+    font-weight: 600;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    transition: background 0.2s;
+  }
+
+  .mobile-link:hover {
+    background: rgba(255,255,255,0.1);
+  }
+
+  @media (max-width: 860px) {
+    .main-nav, .header-cta { display: none; }
+    .mobile-toggle { display: flex; }
+    .mobile-menu.open {
+      display: block;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector('.mobile-toggle');
+  const menu = document.querySelector('.mobile-menu');
+
+  toggle?.addEventListener('click', () => {
+    const isOpen = menu?.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    menu?.setAttribute('aria-hidden', String(!isOpen));
+  });
+</script>

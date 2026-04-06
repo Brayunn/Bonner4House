@@ -1,0 +1,179 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <!-- Marquee Banner -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>Bold Leadership ★</span>
+      <span>House District 68 ★</span>
+      <span>Affordable Housing ★</span>
+      <span>Healthcare For All ★</span>
+      <span>Veterans & Seniors ★</span>
+      <span>Community First ★</span>
+      <span>Bold Leadership ★</span>
+      <span>House District 68 ★</span>
+      <span>Affordable Housing ★</span>
+      <span>Healthcare For All ★</span>
+      <span>Veterans & Seniors ★</span>
+      <span>Community First ★</span>
+    </div>
+  </div>
+
+  <div class="footer-body">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="/logo.png" alt="Bonner for House" class="footer-logo-img" />
+        <p class="footer-tagline">Bold leadership rooted in community.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About Jonathan</a></li>
+          <li><a href="/issues">The Issues</a></li>
+          <li><a href="/get-involved">Get Involved</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Take Action</h4>
+        <ul>
+          <li><a href="https://secure.actblue.com/donate/bonnerhouse68">Donate</a></li>
+          <li><a href="/get-involved#volunteer">Volunteer</a></li>
+          <li><a href="/get-involved#events">Events</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-connect">
+        <h4>Connect</h4>
+        <p>Join our movement for a district that works for everyone.</p>
+        <div class="social-row">
+          <a href="#" aria-label="Facebook" class="social-icon">FB</a>
+          <a href="#" aria-label="Instagram" class="social-icon">IG</a>
+          <a href="#" aria-label="Twitter / X" class="social-icon">X</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>Paid for by Bonner for House District 68</p>
+      <p>&copy; {year} All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: auto;
+  }
+
+  .footer-body {
+    background: var(--deep-blue);
+    color: var(--text-light);
+    padding: 3.5rem 0 1.5rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: 2.5rem;
+  }
+
+  .footer-logo-img {
+    height: 60px;
+    width: auto;
+    display: block;
+  }
+
+  .footer-tagline {
+    margin-top: 1rem;
+    opacity: 0.85;
+    line-height: 1.5;
+  }
+
+  .footer-links h4,
+  .footer-connect h4 {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 1rem;
+    color: var(--marigold);
+  }
+
+  .footer-links ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .footer-links a {
+    opacity: 0.85;
+    transition: opacity 0.2s, color 0.2s;
+    font-size: 0.95rem;
+  }
+
+  .footer-links a:hover {
+    opacity: 1;
+    color: var(--sunshine);
+  }
+
+  .social-row {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .social-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--marigold);
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: var(--marigold);
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .social-icon:hover {
+    background: var(--marigold);
+    color: var(--deep-blue);
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 2rem;
+    margin-top: 2.5rem;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    font-size: 0.85rem;
+    color: #b6b7bf;
+  }
+
+  @media (max-width: 768px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .footer-bottom {
+      flex-direction: column;
+      gap: 0.5rem;
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

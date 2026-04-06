@@ -1,0 +1,236 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const issues = [
+  {
+    id: 'affordability',
+    icon: '🏠',
+    title: 'Affordability & Housing',
+    color: 'var(--hot-orange)',
+    points: [
+      'Fighting for affordable housing that working families and seniors can actually live in',
+      'Wages that keep up with the cost of living — because no one working full-time should struggle to pay rent',
+      'Transparent, responsible development that prioritizes local hiring and long-term community benefit',
+      'Supporting small businesses and workforce development programs that grow our local economy',
+    ],
+  },
+  {
+    id: 'healthcare',
+    icon: '🏥',
+    title: 'Healthcare Access',
+    color: 'var(--cranberry)',
+    points: [
+      'Ensuring everyone has access to quality, affordable healthcare — it should never depend on your zip code',
+      'Lowering prescription drug costs so families don\'t have to choose between medicine and groceries',
+      'Protecting Medicare and Medicaid from cuts that would hurt the most vulnerable',
+      'Expanding primary care access — especially for seniors, who make up over 21% of Fayette County',
+    ],
+  },
+  {
+    id: 'veterans',
+    icon: '🎖️',
+    title: 'Veterans & Caregivers',
+    color: 'var(--teal)',
+    points: [
+      'Expanding resources for veterans — from housing support to job training',
+      'Reducing VA wait times so those who served get the care they earned',
+      'Ensuring access to mental health services for veterans and their families',
+      'Supporting caregivers who give so much to those who served our country',
+    ],
+  },
+  {
+    id: 'seniors',
+    icon: '👴',
+    title: 'Senior Support',
+    color: 'var(--lavender)',
+    points: [
+      'Protecting senior property tax relief — because staying in your home shouldn\'t be a luxury',
+      'Expanding access to primary care and preventive services for older adults',
+      'Lowering prescription drug costs that hit fixed-income seniors hardest',
+      'Over one-third of Fayette County households include a senior — they deserve champions in the State House',
+    ],
+  },
+  {
+    id: 'governance',
+    icon: '🏛️',
+    title: 'Good Governance',
+    color: 'var(--royal-blue)',
+    points: [
+      'Data-driven policy decisions — not ideology, not partisan games',
+      'Safeguarding fair ballot access for every eligible voter',
+      'Transparent government that answers to the people, not special interests',
+      'Nonpartisan leadership that focuses on solutions over soundbites',
+    ],
+  },
+];
+---
+
+<BaseLayout title="The Issues — Bonner for House 68">
+  <Header slot="header" />
+
+  <!-- Page Hero -->
+  <section class="page-hero section-blue pattern-stripes">
+    <div class="container page-hero-inner">
+      <span class="tag">Platform</span>
+      <h1 class="page-title shadow-text">The Issues That<br/><span class="text-marigold">Matter Most</span></h1>
+      <p class="page-subtitle">
+        Real solutions for real families. Here's where Jonathan stands — and what he'll fight for in the State House.
+      </p>
+    </div>
+    <svg class="page-wave" viewBox="0 0 1440 60" preserveAspectRatio="none">
+      <path d="M0,30 C480,60 960,0 1440,30 L1440,60 L0,60 Z" fill="var(--off-white)"/>
+    </svg>
+  </section>
+
+  <!-- Issues List -->
+  <section class="section">
+    <div class="container issues-list">
+      {issues.map((issue, i) => (
+        <article id={issue.id} class="issue-block" style={`--accent: ${issue.color}`}>
+          <div class="issue-header">
+            <span class="issue-icon">{issue.icon}</span>
+            <div>
+              <span class="issue-number">0{i + 1}</span>
+              <h2 class="issue-title">{issue.title}</h2>
+            </div>
+          </div>
+          <ul class="issue-points">
+            {issue.points.map(point => (
+              <li>
+                <svg class="check-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section section-blue">
+    <div class="container" style="text-align:center;max-width:650px;">
+      <h2 class="section-heading shadow-text" style="color:var(--text-light);">Like What You See?</h2>
+      <p style="color:var(--text-light);font-size:1.1rem;opacity:0.9;margin:1rem 0 2rem;line-height:1.7;">
+        Help Jonathan bring these priorities to the State House. Every bit of support counts.
+      </p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a href="https://secure.actblue.com/donate/bonnerhouse68" class="btn btn-primary">Donate</a>
+        <a href="/get-involved#volunteer" class="btn btn-outline">Volunteer</a>
+      </div>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</BaseLayout>
+
+<style>
+  .page-hero {
+    position: relative;
+    padding: 4rem 0 3rem;
+    overflow: hidden;
+  }
+
+  .page-hero-inner { position: relative; }
+
+  .page-title {
+    font-size: clamp(2.2rem, 6vw, 3.5rem);
+    margin-top: 0.75rem;
+    color: var(--text-light);
+  }
+
+  .text-marigold { color: var(--marigold); }
+
+  .page-subtitle {
+    margin-top: 1rem;
+    font-size: 1.15rem;
+    opacity: 0.9;
+    max-width: 600px;
+  }
+
+  .page-wave {
+    position: relative;
+    bottom: -2px;
+    width: 100%;
+    display: block;
+  }
+
+  .section-heading {
+    font-size: clamp(2rem, 5vw, 2.8rem);
+  }
+
+  /* Issues */
+  .issues-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .issue-block {
+    background: var(--off-white);
+    border: 3px solid var(--rich-black);
+    border-left: 8px solid var(--accent);
+    border-radius: 16px;
+    padding: 2.5rem;
+    box-shadow: 6px 6px 0 var(--rich-black);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .issue-block:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 var(--rich-black);
+  }
+
+  .issue-header {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .issue-icon {
+    font-size: 3rem;
+  }
+
+  .issue-number {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .issue-title {
+    font-size: 1.5rem;
+  }
+
+  .issue-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .issue-points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    line-height: 1.65;
+  }
+
+  .check-icon {
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+    color: var(--accent);
+  }
+
+  @media (max-width: 768px) {
+    .issue-block {
+      padding: 1.5rem;
+    }
+  }
+</style>
